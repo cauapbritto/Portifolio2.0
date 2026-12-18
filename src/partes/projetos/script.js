@@ -296,3 +296,33 @@
   CZ.on('movimento', (r) => { if (r && rafL) { cancelAnimationFrame(rafL); rafL = 0; } else if (!r) sync(); });
   document.addEventListener('visibilitychange', sync);
 })();
+
+/* Soul Strike: o vídeo do card só roda na tela e com movimento normal; "Ver detalhes" abre o painel antes de sair do site. */
+(() => {
+  const vid = document.querySelector('.projeto__video');
+  if (vid) {
+    let visivel = false;
+    const sync = () => { if (visivel && !CZ.reduzido()) vid.play().catch(() => {}); else vid.pause(); };
+    new IntersectionObserver(([e]) => { visivel = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe(vid);
+    CZ.on('movimento', sync);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) vid.pause(); else sync(); });
+  }
+  document.querySelectorAll('[data-abre]').forEach((b) => {
+    const d = document.getElementById(b.dataset.abre);
+    if (!d || typeof d.showModal !== 'function') return;
+    b.addEventListener('click', () => {
+      d.showModal();
+      document.documentElement.classList.add('jogo-aberto');
+      if (vid) vid.pause();
+    });
+    d.querySelectorAll('[data-fecha]').forEach((x) => x.addEventListener('click', () => d.close()));
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    // As teclas do painel não chegam aos atalhos do site (setas da trilha, "/" do terminal). O Esc fecha pelo próprio dialog.
+    d.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });
+    d.addEventListener('close', () => {
+      document.documentElement.classList.remove('jogo-aberto');
+      d.querySelectorAll('video').forEach((v) => v.pause());
+      b.focus();
+    });
+  });
+})();
