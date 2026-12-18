@@ -1540,6 +1540,58 @@ html:not(.js) .inicio__dica { display: none; }
 
 /* Sem JS a lista fica empilhada e o contador não teria o que contar. */
 html:not(.js) .projetos__contador { display: none; }
+
+/* ---------- Soul Strike: vídeo no card e painel de detalhes ---------- */
+.jogo-aberto { overflow: hidden; }
+.projeto__quadro--jogo { background: #0b0a12; }
+.projeto__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.jogo__selo {
+  position: absolute; right: 12px; top: 12px; z-index: 2;
+  padding: 5px 9px; border-radius: 999px;
+  font-family: var(--font-label); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  color: #F4F2EC; background: rgba(11, 10, 18, .72); border: 1px solid rgba(255,255,255,.14);
+}
+.projeto__abrir { border: 0; background: none; padding: 0; cursor: pointer; }
+
+.jogo {
+  width: min(980px, calc(100vw - 32px)); max-height: calc(100dvh - 48px);
+  padding: 0; border: 1px solid var(--line-2); border-radius: 18px;
+  background: var(--surface); color: var(--text);
+  box-shadow: 0 40px 120px -40px rgba(0,0,0,.7);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.jogo::backdrop { background: rgba(8, 9, 11, .62); backdrop-filter: blur(6px); }
+.jogo[open] { animation: jogo-entra var(--dur-3) var(--ease-out); }
+.calmo .jogo[open] { animation: none; }
+@keyframes jogo-entra { from { opacity: 0; translate: 0 24px; scale: .98; } }
+.jogo__caixa { position: relative; }
+.jogo__fechar {
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  border: 1px solid rgba(255,255,255,.2); border-radius: 50%;
+  background: rgba(11, 10, 18, .7); color: #F4F2EC; cursor: pointer;
+}
+.jogo__tela { aspect-ratio: 16 / 9; background: #0b0a12; }
+.jogo__trailer { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.jogo__corpo { padding: clamp(22px, 4vw, 40px); display: grid; gap: 18px; }
+.jogo__titulo { margin: 0; font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); font-weight: 400; letter-spacing: .02em; line-height: 1; }
+.jogo__lead { margin: 0; max-width: 62ch; color: var(--text-2); font-size: 17px; line-height: 1.55; }
+.jogo__colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 32px; padding-top: 6px; border-top: 1px solid var(--line); }
+.jogo__h { margin: 12px 0 8px; font-family: var(--font-label); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.jogo__lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--text-2); font-size: 15px; }
+.jogo__lista li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; background: var(--accent); vertical-align: middle; }
+.jogo__galeria { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.jogo__galeria img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 640px) { .jogo__galeria { grid-template-columns: repeat(2, 1fr); } }
+.jogo__acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.jogo__btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  font-family: var(--font-label); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text); text-decoration: none;
+}
+.jogo__btn--forte { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 </style>
 <style>/* contato */
 /* Contato: o último capítulo, com órbitas no fundo e o rodapé. */
@@ -2905,7 +2957,7 @@ html:not(.js) .arco { display: none; }
     <div class="projetos__topo">
       <h2 class="capitulo" id="projetos-t" data-foco data-en='<span class="capitulo__n">02</span>Projects'><span class="capitulo__n">02</span>Projetos</h2>
       <div class="projetos__progresso" aria-hidden="true"><span></span></div>
-      <p class="projetos__contador" aria-hidden="true"><span class="projetos__atual">01</span><span class="projetos__total"> / 04</span></p>
+      <p class="projetos__contador" aria-hidden="true"><span class="projetos__atual">01</span><span class="projetos__total"> / 05</span></p>
       <div class="projetos__nav" role="group" aria-label="Navegar pelos projetos" data-en-aria-label="Browse projects">
         <button class="projetos__seta" type="button" data-dir="-1" aria-label="Projeto anterior" data-en-aria-label="Previous project"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="projetos__seta" type="button" data-dir="1" aria-label="Próximo projeto" data-en-aria-label="Next project"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -2913,6 +2965,29 @@ html:not(.js) .arco { display: none; }
     </div>
 
     <ol class="projetos__trilha" role="list">
+      <li class="projeto" data-revelar>
+        <article class="projeto__card" aria-labelledby="projeto-soulstrike">
+          <div class="projeto__midia" data-tilt>
+            <span class="projeto__luz" aria-hidden="true"></span>
+            <div class="projeto__quadro projeto__quadro--jogo">
+              <video class="projeto__video" src="assets/soulstrike/loop.mp4" poster="assets/soulstrike/poster.webp" muted loop playsinline preload="metadata" aria-label="Trechos do Soul Strike: campanha com 4 jogadores, chefão final, futebol e basquete" data-en-aria-label="Soul Strike clips: 4-player campaign, final boss, soccer and basketball"></video>
+            </div>
+          </div>
+          <div class="projeto__info">
+            <p class="projeto__meta"><span class="projeto__n">01</span><span data-en="2026 · Personal game · v1.73">2026 · Jogo pessoal · v1.73</span></p>
+            <h3 class="projeto__nome" id="projeto-soulstrike">Soul Strike</h3>
+            <p class="projeto__sub" data-en="Co-op pixel art game, 1 to 4 players">Jogo cooperativo em pixel art, de 1 a 4 jogadores</p>
+            <p class="projeto__desc" data-en="Campaign with 4 chapters, soccer, basketball, tennis and fighting. The phone becomes the controller over Wi-Fi.">Campanha em 4 capítulos, futebol, basquete, tênis e luta. O celular vira o controle pela rede Wi-Fi.</p>
+            <ul class="projeto__chips" role="list" aria-label="Tecnologias" data-en-aria-label="Technologies">
+              <li>Python</li><li>Pygame</li><li>Flask</li><li>Kotlin</li>
+            </ul>
+            <div class="projeto__links">
+              <button class="projeto__link projeto__abrir" type="button" data-abre="dlg-soulstrike" aria-haspopup="dialog"><span data-en="More details">Ver detalhes</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+            </div>
+          </div>
+        </article>
+      </li>
+
       <li class="projeto" data-revelar>
         <article class="projeto__card" aria-labelledby="projeto-librahin">
           <div class="projeto__midia" data-tilt>
@@ -2988,7 +3063,7 @@ html:not(.js) .arco { display: none; }
             </div>
           </div>
           <div class="projeto__info">
-            <p class="projeto__meta"><span class="projeto__n">0<span class="um">1</span></span><span data-en="2026 · Academic · Team of 4">2026 · Acadêmico · Grupo de 4</span></p>
+            <p class="projeto__meta"><span class="projeto__n">02</span><span data-en="2026 · Academic · Team of 4">2026 · Acadêmico · Grupo de 4</span></p>
             <h3 class="projeto__nome" id="projeto-librahin">Librahin</h3>
             <p class="projeto__sub" data-en="Brazilian Sign Language (Libras) to text and speech">Tradução de Libras para texto e voz</p>
             <p class="projeto__desc" data-en="Recognizes Libras signs through the webcam, builds the sentence and speaks it in Portuguese, offline. I did almost all of it.">Reconhece sinais de Libras pela webcam, monta a frase e fala em português, sem internet. Fiz praticamente todo o projeto.</p>
@@ -3011,7 +3086,7 @@ html:not(.js) .arco { display: none; }
             </div>
           </div>
           <div class="projeto__info">
-            <p class="projeto__meta"><span class="projeto__n">02</span><span data-en="2026 · Solo project">2026 · Projeto solo</span></p>
+            <p class="projeto__meta"><span class="projeto__n">03</span><span data-en="2026 · Solo project">2026 · Projeto solo</span></p>
             <h3 class="projeto__nome" id="projeto-ecopontos">EcoPontos</h3>
             <p class="projeto__sub" data-en="Where to drop off e-waste">Onde descartar lixo eletrônico</p>
             <p class="projeto__desc" data-en="Finds e-waste collection points in Cuiabá, with search and a type filter.">Encontra pontos de coleta de lixo eletrônico em Cuiabá, com busca e filtro por tipo.</p>
@@ -3035,7 +3110,7 @@ html:not(.js) .arco { display: none; }
             </div>
           </div>
           <div class="projeto__info">
-            <p class="projeto__meta"><span class="projeto__n">03</span><span data-en="2026 · University outreach project">2026 · Projeto de extensão</span></p>
+            <p class="projeto__meta"><span class="projeto__n">04</span><span data-en="2026 · University outreach project">2026 · Projeto de extensão</span></p>
             <h3 class="projeto__nome" id="projeto-golpe">Golpe ou não?</h3>
             <p class="projeto__sub" data-en="Quiz and guide against online scams">Teste e guia contra golpes digitais</p>
             <p class="projeto__desc" data-en="Five texts and calls to judge as scam or safe, with the red flags highlighted after each answer.">Cinco mensagens de WhatsApp, SMS e ligação para dizer se é golpe, com os sinais marcados a cada resposta.</p>
@@ -3059,7 +3134,7 @@ html:not(.js) .arco { display: none; }
             </div>
           </div>
           <div class="projeto__info">
-            <p class="projeto__meta"><span class="projeto__n">04</span><span data-en="2026 · Personal project">2026 · Projeto pessoal</span></p>
+            <p class="projeto__meta"><span class="projeto__n">05</span><span data-en="2026 · Personal project">2026 · Projeto pessoal</span></p>
             <h3 class="projeto__nome" id="projeto-portfolio" data-en="Portfolio 2.0">Portfólio 2.0</h3>
             <p class="projeto__sub" data-en="This site">Este site</p>
             <p class="projeto__desc" data-en="A 3D starfield you travel through as you scroll, with a terminal and two languages.">Um céu de estrelas em 3D que a rolagem atravessa, com terminal e versão em inglês.</p>
@@ -3083,6 +3158,49 @@ html:not(.js) .arco { display: none; }
       </li>
     </ol>
 
+  <dialog class="jogo" id="dlg-soulstrike" aria-labelledby="jogo-t">
+    <div class="jogo__caixa">
+      <button class="jogo__fechar" type="button" data-fecha aria-label="Fechar" data-en-aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <div class="jogo__tela">
+        <video class="jogo__trailer" src="assets/soulstrike/trailer.mp4" poster="assets/soulstrike/trailer-capa.webp" controls playsinline preload="none"></video>
+      </div>
+      <div class="jogo__corpo">
+        <p class="rotulo" data-en="01 · Game · 2026">01 · Jogo · 2026</p>
+        <h3 class="jogo__titulo" id="jogo-t">Soul Strike</h3>
+        <p class="jogo__lead" data-en="A game I build alone since June 2026: a co-op campaign plus sports and fighting modes, played on the TV with phones as controllers.">Um jogo que eu faço sozinho desde junho de 2026: campanha cooperativa e modos de esporte e luta, jogado na TV com o celular de cada um como controle.</p>
+        <div class="jogo__colunas">
+          <div>
+            <p class="jogo__h" data-en="Modes">Modos</p>
+            <ul class="jogo__lista">
+              <li data-en="Campaign · 4 chapters and bosses">Campanha · 4 capítulos e chefões</li>
+              <li data-en="Soccer and basketball 2 v 2">Futebol e basquete 2 x 2</li>
+              <li data-en="Tennis with trophy ceremony">Tênis com cerimônia do campeão</li>
+              <li data-en="1 v 1 fighting and arena duel">Luta 1 x 1 e duelo na arena</li>
+            </ul>
+          </div>
+          <div>
+            <p class="jogo__h" data-en="What I built">O que eu construí</p>
+            <ul class="jogo__lista">
+              <li data-en="Engine and pixel art in Pygame">Motor e pixel art em Pygame</li>
+              <li data-en="Phone controller over Wi-Fi (Flask + QR code)">Controle pelo celular na rede (Flask + QR code)</li>
+              <li data-en="Android app in Kotlin (UDP)">App Android em Kotlin (UDP)</li>
+              <li data-en="Installers for Windows and Linux">Instaladores para Windows e Linux</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="jogo__galeria" role="list">
+          <li><img src="assets/soulstrike/g1.webp" alt="Vitória no Coliseu das Almas, em 3D" data-en-alt="Victory at the Coliseum of Souls, in 3D" loading="lazy"></li>
+          <li><img src="assets/soulstrike/g4.webp" alt="Estádio cheio na entrada do tênis" data-en-alt="Packed stadium at the tennis walk-out" loading="lazy"></li>
+          <li><img src="assets/soulstrike/g2.webp" alt="Campeão levantando a taça do tênis" data-en-alt="Champion lifting the tennis trophy" loading="lazy"></li>
+          <li><img src="assets/soulstrike/g3.webp" alt="Celular como controle na campanha" data-en-alt="Phone as the controller in the campaign" loading="lazy"></li>
+        </ul>
+        <div class="jogo__acoes">
+          <a class="jogo__btn jogo__btn--forte" href="https://github.com/cauapbritto/joguin/releases/latest" target="_blank" rel="noopener noreferrer"><span data-en="Download">Baixar</span></a>
+          <a class="jogo__btn" href="https://github.com/cauapbritto/joguin" target="_blank" rel="noopener noreferrer"><span data-en="Code">Código</span></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
   </div>
 </section>
 <section class="contato" id="contato" data-capitulo="03" data-nome="Contato" data-en-nome="Contact" aria-labelledby="contato-t">
@@ -4829,6 +4947,36 @@ window.CZ = (() => {
   CZ.on('movimento', (r) => { if (r && rafL) { cancelAnimationFrame(rafL); rafL = 0; } else if (!r) sync(); });
   document.addEventListener('visibilitychange', sync);
 })();
+
+/* Soul Strike: o vídeo do card só roda na tela e com movimento normal; "Ver detalhes" abre o painel antes de sair do site. */
+(() => {
+  const vid = document.querySelector('.projeto__video');
+  if (vid) {
+    let visivel = false;
+    const sync = () => { if (visivel && !CZ.reduzido()) vid.play().catch(() => {}); else vid.pause(); };
+    new IntersectionObserver(([e]) => { visivel = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe(vid);
+    CZ.on('movimento', sync);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) vid.pause(); else sync(); });
+  }
+  document.querySelectorAll('[data-abre]').forEach((b) => {
+    const d = document.getElementById(b.dataset.abre);
+    if (!d || typeof d.showModal !== 'function') return;
+    b.addEventListener('click', () => {
+      d.showModal();
+      document.documentElement.classList.add('jogo-aberto');
+      if (vid) vid.pause();
+    });
+    d.querySelectorAll('[data-fecha]').forEach((x) => x.addEventListener('click', () => d.close()));
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    // As teclas do painel não chegam aos atalhos do site (setas da trilha, "/" do terminal). O Esc fecha pelo próprio dialog.
+    d.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });
+    d.addEventListener('close', () => {
+      document.documentElement.classList.remove('jogo-aberto');
+      d.querySelectorAll('video').forEach((v) => v.pause());
+      b.focus();
+    });
+  });
+})();
 </script>
 <script>/* contato */
 (() => {
@@ -5396,6 +5544,8 @@ window.CZ = (() => {
   const MAX_LINES = 160;
   const LINKS = {
     email: 'mailto:caua.pbritto@gmail.com',
+    soulCode: 'https://github.com/cauapbritto/joguin',
+    soulBaixar: 'https://github.com/cauapbritto/joguin/releases/latest',
     libCode: 'https://github.com/cauapbritto/Vis-oLibras',
     github: 'https://github.com/cauapbritto',
     linkedin: 'https://www.linkedin.com/in/cau%C3%A3-pedrozo-brito-8a685b358',
@@ -5884,7 +6034,14 @@ window.CZ = (() => {
   const NOVA_ABA = () => CZ.t(' (abre em nova aba)', ' (opens in a new tab)');
   const CODIGO = () => CZ.t('código ↗', 'code ↗');
   function projetos() {
-    print('Librahin', 'strong');
+    print('Soul Strike', 'strong');
+    print(CZ.t('Jogo cooperativo em pixel art, de 1 a 4 jogadores, com o celular como controle.', 'Co-op pixel art game for 1 to 4 players, with phones as controllers.'), 'indent');
+    print('Python, Pygame, Flask, Kotlin', 'muted indent');
+    print(fill(node('span', 'term__links'), [
+      link(CZ.t('baixar ↗', 'download ↗'), LINKS.soulBaixar, CZ.t('Soul Strike: baixar a última versão', 'Soul Strike: download the latest version') + NOVA_ABA()),
+      link(CODIGO(), LINKS.soulCode, CZ.t('Soul Strike: código no GitHub', 'Soul Strike: code on GitHub') + NOVA_ABA()),
+    ]), 'indent');
+    print('Librahin', 'strong gap');
     print(CZ.t('Traduz Libras para texto e voz com visão computacional, tudo offline.', 'Translates Brazilian Sign Language (Libras) into text and speech with computer vision, fully offline.'), 'indent');
     print('Python, OpenCV, MediaPipe, scikit-learn', 'muted indent');
     print(fill(node('span', 'term__links'), [

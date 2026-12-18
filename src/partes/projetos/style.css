@@ -327,3 +327,55 @@
 
 /* Sem JS a lista fica empilhada e o contador não teria o que contar. */
 html:not(.js) .projetos__contador { display: none; }
+
+/* ---------- Soul Strike: vídeo no card e painel de detalhes ---------- */
+.jogo-aberto { overflow: hidden; }
+.projeto__quadro--jogo { background: #0b0a12; }
+.projeto__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.jogo__selo {
+  position: absolute; right: 12px; top: 12px; z-index: 2;
+  padding: 5px 9px; border-radius: 999px;
+  font-family: var(--font-label); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  color: #F4F2EC; background: rgba(11, 10, 18, .72); border: 1px solid rgba(255,255,255,.14);
+}
+.projeto__abrir { border: 0; background: none; padding: 0; cursor: pointer; }
+
+.jogo {
+  width: min(980px, calc(100vw - 32px)); max-height: calc(100dvh - 48px);
+  padding: 0; border: 1px solid var(--line-2); border-radius: 18px;
+  background: var(--surface); color: var(--text);
+  box-shadow: 0 40px 120px -40px rgba(0,0,0,.7);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.jogo::backdrop { background: rgba(8, 9, 11, .62); backdrop-filter: blur(6px); }
+.jogo[open] { animation: jogo-entra var(--dur-3) var(--ease-out); }
+.calmo .jogo[open] { animation: none; }
+@keyframes jogo-entra { from { opacity: 0; translate: 0 24px; scale: .98; } }
+.jogo__caixa { position: relative; }
+.jogo__fechar {
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  border: 1px solid rgba(255,255,255,.2); border-radius: 50%;
+  background: rgba(11, 10, 18, .7); color: #F4F2EC; cursor: pointer;
+}
+.jogo__tela { aspect-ratio: 16 / 9; background: #0b0a12; }
+.jogo__trailer { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.jogo__corpo { padding: clamp(22px, 4vw, 40px); display: grid; gap: 18px; }
+.jogo__titulo { margin: 0; font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); font-weight: 400; letter-spacing: .02em; line-height: 1; }
+.jogo__lead { margin: 0; max-width: 62ch; color: var(--text-2); font-size: 17px; line-height: 1.55; }
+.jogo__colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 32px; padding-top: 6px; border-top: 1px solid var(--line); }
+.jogo__h { margin: 12px 0 8px; font-family: var(--font-label); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.jogo__lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--text-2); font-size: 15px; }
+.jogo__lista li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; background: var(--accent); vertical-align: middle; }
+.jogo__galeria { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.jogo__galeria img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 640px) { .jogo__galeria { grid-template-columns: repeat(2, 1fr); } }
+.jogo__acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.jogo__btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  font-family: var(--font-label); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text); text-decoration: none;
+}
+.jogo__btn--forte { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }

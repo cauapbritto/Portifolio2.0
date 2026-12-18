@@ -17,6 +17,8 @@
   const MAX_LINES = 160;
   const LINKS = {
     email: 'mailto:caua.pbritto@gmail.com',
+    soulCode: 'https://github.com/cauapbritto/joguin',
+    soulBaixar: 'https://github.com/cauapbritto/joguin/releases/latest',
     libCode: 'https://github.com/cauapbritto/Vis-oLibras',
     github: 'https://github.com/cauapbritto',
     linkedin: 'https://www.linkedin.com/in/cau%C3%A3-pedrozo-brito-8a685b358',
@@ -505,7 +507,14 @@
   const NOVA_ABA = () => CZ.t(' (abre em nova aba)', ' (opens in a new tab)');
   const CODIGO = () => CZ.t('código ↗', 'code ↗');
   function projetos() {
-    print('Librahin', 'strong');
+    print('Soul Strike', 'strong');
+    print(CZ.t('Jogo cooperativo em pixel art, de 1 a 4 jogadores, com o celular como controle.', 'Co-op pixel art game for 1 to 4 players, with phones as controllers.'), 'indent');
+    print('Python, Pygame, Flask, Kotlin', 'muted indent');
+    print(fill(node('span', 'term__links'), [
+      link(CZ.t('baixar ↗', 'download ↗'), LINKS.soulBaixar, CZ.t('Soul Strike: baixar a última versão', 'Soul Strike: download the latest version') + NOVA_ABA()),
+      link(CODIGO(), LINKS.soulCode, CZ.t('Soul Strike: código no GitHub', 'Soul Strike: code on GitHub') + NOVA_ABA()),
+    ]), 'indent');
+    print('Librahin', 'strong gap');
     print(CZ.t('Traduz Libras para texto e voz com visão computacional, tudo offline.', 'Translates Brazilian Sign Language (Libras) into text and speech with computer vision, fully offline.'), 'indent');
     print('Python, OpenCV, MediaPipe, scikit-learn', 'muted indent');
     print(fill(node('span', 'term__links'), [
